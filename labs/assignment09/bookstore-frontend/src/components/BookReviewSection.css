@@ -1,0 +1,105 @@
+.review-section {
+  margin-top: 24px;
+  border-radius: 12px;
+}
+
+.review-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  background: #f8f9fc;
+  border-radius: 10px;
+}
+
+.review-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.review-score-value {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #fa8c16;
+}
+
+.review-summary-note {
+  flex-basis: 100%;
+  font-size: 12px;
+}
+
+.review-form {
+  margin-bottom: 24px;
+}
+
+.review-item {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid #f0f0f0;
+}
+
+.review-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.review-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.review-rate.ant-rate {
+  font-size: 14px;
+}
+
+.review-time {
+  font-size: 12px;
+}
+
+.review-content.ant-typography {
+  margin: 8px 0 4px;
+  line-height: 1.8;
+}
+
+.review-actions {
+  margin-left: -8px;
+}
+
+.reply-list {
+  margin-top: 8px;
+  padding: 8px 14px;
+  background: #f7f8fa;
+  border-radius: 8px;
+}
+
+.reply-item {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.reply-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.reply-author-tag {
+  margin-left: 6px;
+}
+
+.reply-form {
+  margin-top: 10px;
+}
+
+.review-footnote {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+}

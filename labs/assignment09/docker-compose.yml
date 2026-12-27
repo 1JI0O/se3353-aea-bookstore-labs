@@ -1,0 +1,23 @@
+# Single-node MongoDB 8.0 for book reviews (assignment 9).
+# Start: docker compose up -d     Stop: docker compose down     Reset data: docker compose down -v
+# Host port 27019 keeps it apart from any local mongod on the default 27017.
+name: bookstore-assignment9
+
+services:
+  mongo:
+    image: mongo:8.0
+    container_name: bookstore-assignment9-mongo
+    ports:
+      - "127.0.0.1:27019:27017"
+    volumes:
+      - mongo-data:/data/db
+      # mongosh scripts (collection + validator, sample reviews, aggregation pipeline), read-only.
+      - ./database/mongo:/scripts:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mongo-data:

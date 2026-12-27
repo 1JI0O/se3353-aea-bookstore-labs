@@ -1,0 +1,22 @@
+.detail-layout {
+  display: flex;
+  gap: 40px;
+}
+
+.detail-cover {
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.detail-info {
+  flex: 1;
+}
+
+.detail-price {
+  font-size: 1.6rem;
+  color: #e53935;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 20px;
+}

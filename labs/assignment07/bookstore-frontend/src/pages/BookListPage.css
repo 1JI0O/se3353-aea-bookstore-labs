@@ -1,0 +1,33 @@
+.banner {
+  background: linear-gradient(135deg, #1a237e, #4263eb);
+  border-radius: 12px;
+  padding: 36px;
+  color: #fff;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.banner-title {
+  color: #fff;
+  margin: 0;
+}
+
+.banner-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.book-list-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.book-list-empty {
+  background: #fff;
+  border-radius: 12px;
+  padding: 48px 24px;
+}

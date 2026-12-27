@@ -1,0 +1,64 @@
+.app-sider {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-right: 1px solid #f0f0f0;
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 20px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.app-logo-icon {
+  font-size: 1.4rem;
+}
+
+.app-header {
+  background: #fff;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f0f0f0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 56px;
+}
+
+.app-search-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-ai-switch {
+  padding: 4px 12px;
+  height: 32px;
+  line-height: 24px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.app-ai-switch.active {
+  border-color: #818cf8;
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.app-username {
+  color: #636e72;
+  font-size: 0.9rem;
+}

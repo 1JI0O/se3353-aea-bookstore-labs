@@ -1,0 +1,698 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "E-BookStore Book Management API",
+    "description": "E-BookStore 图书管理目标接口契约。字段与约束依据 iteration3 的 Book 实体、DTO、数据库表和服务校验整理；分页、分类过滤、统一复数资源路径及独立库存更新接口是为满足本次作业要求而设计的目标能力，不表示 iteration3 已完成对应实现。",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "iteration3 默认本地服务地址"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Books",
+      "description": "图书查询与后台管理"
+    }
+  ],
+  "paths": {
+    "/api/books": {
+      "get": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "分页获取书目列表",
+        "description": "按页返回图书；可使用 category 精确筛选图书分类。",
+        "operationId": "listBooks",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "页码，从 0 开始。",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0,
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "每页记录数。",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "example": 20
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "description": "图书分类精确值；省略时不过滤分类。",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "example": "计算机科学"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询成功。即使没有匹配图书也返回 200，content 为空数组。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookPageResponse"
+                },
+                "example": {
+                  "success": true,
+                  "message": "查询成功",
+                  "data": {
+                    "content": [
+                      {
+                        "id": 1,
+                        "title": "深入理解计算机系统",
+                        "author": "Randal E. Bryant / David R. O'Hallaron",
+                        "isbn": "9787111544937",
+                        "price": 138.9,
+                        "cover": "/images/深入理解计算机系统.jpg",
+                        "category": "计算机科学",
+                        "publisher": "机械工业出版社",
+                        "stock": 1000,
+                        "description": "系统介绍计算机系统的整体运作机制。"
+                      }
+                    ],
+                    "page": 0,
+                    "size": 20,
+                    "totalElements": 1,
+                    "totalPages": 1,
+                    "first": true,
+                    "last": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "添加新书",
+        "description": "创建一条图书记录。书名和作者不能为空，价格和库存不得为负数。",
+        "operationId": "createBook",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookCreateRequest"
+              },
+              "example": {
+                "title": "领域驱动设计",
+                "author": "Eric Evans",
+                "isbn": "9787115376756",
+                "price": 98.0,
+                "cover": "/images/领域驱动设计.jpg",
+                "category": "计算机科学",
+                "publisher": "人民邮电出版社",
+                "stock": 50,
+                "description": "领域驱动设计经典著作。"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "创建成功。",
+            "headers": {
+              "Location": {
+                "description": "新建图书资源的 URI。",
+                "schema": {
+                  "type": "string",
+                  "example": "/api/books/6"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookSingleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/api/books/{bookId}": {
+      "get": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "查看单本书详情",
+        "operationId": "getBookById",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/BookId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookSingleResponse"
+                },
+                "example": {
+                  "success": true,
+                  "message": "查询成功",
+                  "data": {
+                    "id": 4,
+                    "title": "三体",
+                    "author": "刘慈欣",
+                    "isbn": "9787536692930",
+                    "price": 49.0,
+                    "cover": "/images/三体.jpg",
+                    "category": "科幻小说",
+                    "publisher": "重庆出版社",
+                    "stock": 88,
+                    "description": "中国科幻代表作。"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/api/books/{bookId}/stock": {
+      "patch": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "更新图书库存",
+        "description": "只更新指定图书的库存绝对值，不修改其他字段。",
+        "operationId": "updateBookStock",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/BookId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockUpdateRequest"
+              },
+              "example": {
+                "stock": 120
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "库存更新成功，返回更新后的库存。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockUpdateResponse"
+                },
+                "example": {
+                  "success": true,
+                  "message": "库存更新成功",
+                  "data": {
+                    "bookId": 4,
+                    "stock": 120
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "BookId": {
+        "name": "bookId",
+        "in": "path",
+        "description": "图书主键。",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 1
+        },
+        "example": 4
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "请求参数或请求体不合法。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "success": false,
+              "code": "INVALID_ARGUMENT",
+              "message": "库存不能为负数",
+              "details": [
+                {
+                  "field": "stock",
+                  "reason": "must be greater than or equal to 0"
+                }
+              ],
+              "traceId": "9f4b7d2a1c3e"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "指定图书不存在。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "success": false,
+              "code": "BOOK_NOT_FOUND",
+              "message": "书籍不存在",
+              "details": [],
+              "traceId": "9f4b7d2a1c3e"
+            }
+          }
+        }
+      },
+      "InternalServerError": {
+        "description": "服务器内部错误。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "success": false,
+              "code": "INTERNAL_ERROR",
+              "message": "服务器内部错误",
+              "details": [],
+              "traceId": "9f4b7d2a1c3e"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Book": {
+        "type": "object",
+        "description": "图书。字段取自 iteration3 的 BookResponse。",
+        "required": [
+          "id",
+          "title",
+          "author",
+          "price",
+          "stock"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "readOnly": true,
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "example": "深入理解计算机系统"
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "example": "Randal E. Bryant / David R. O'Hallaron"
+          },
+          "isbn": {
+            "type": "string",
+            "maxLength": 64,
+            "nullable": true,
+            "example": "9787111544937"
+          },
+          "price": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0,
+            "multipleOf": 0.01,
+            "example": 138.9
+          },
+          "cover": {
+            "type": "string",
+            "maxLength": 512,
+            "nullable": true,
+            "description": "封面 URL 或站内资源路径。",
+            "example": "/images/深入理解计算机系统.jpg"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 128,
+            "nullable": true,
+            "example": "计算机科学"
+          },
+          "publisher": {
+            "type": "string",
+            "maxLength": 255,
+            "nullable": true,
+            "example": "机械工业出版社"
+          },
+          "stock": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "example": 1000
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "example": "系统介绍计算机系统的整体运作机制。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BookCreateRequest": {
+        "type": "object",
+        "description": "新增图书请求。必填约束与 iteration3 的 BookServiceImpl 一致。",
+        "required": [
+          "title",
+          "author",
+          "price",
+          "stock"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "isbn": {
+            "type": "string",
+            "maxLength": 64,
+            "nullable": true
+          },
+          "price": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0,
+            "multipleOf": 0.01
+          },
+          "cover": {
+            "type": "string",
+            "maxLength": 512,
+            "nullable": true
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 128,
+            "nullable": true
+          },
+          "publisher": {
+            "type": "string",
+            "maxLength": 255,
+            "nullable": true
+          },
+          "stock": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StockUpdateRequest": {
+        "type": "object",
+        "required": [
+          "stock"
+        ],
+        "properties": {
+          "stock": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "更新后的库存绝对值。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BookPage": {
+        "type": "object",
+        "required": [
+          "content",
+          "page",
+          "size",
+          "totalElements",
+          "totalPages",
+          "first",
+          "last"
+        ],
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Book"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "first": {
+            "type": "boolean"
+          },
+          "last": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BookPageResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/BookPage"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BookSingleResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Book"
+          }
+        },
+        "additionalProperties": false
+      },
+      "StockUpdateResult": {
+        "type": "object",
+        "required": [
+          "bookId",
+          "stock"
+        ],
+        "properties": {
+          "bookId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "stock": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "StockUpdateResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/StockUpdateResult"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ValidationError": {
+        "type": "object",
+        "required": [
+          "field",
+          "reason"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "example": "stock"
+          },
+          "reason": {
+            "type": "string",
+            "example": "must be greater than or equal to 0"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "code": {
+            "type": "string",
+            "description": "稳定、可供客户端判断的错误码。"
+          },
+          "message": {
+            "type": "string",
+            "description": "可读错误信息。"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            }
+          },
+          "traceId": {
+            "type": "string",
+            "description": "用于服务端排障的请求跟踪标识。"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

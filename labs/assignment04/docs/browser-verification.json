@@ -1,0 +1,54 @@
+{
+  "testedAt": "2026/10/9 08:39:53 (Asia/Shanghai)",
+  "missing": {
+    "status": 401,
+    "contentType": "application/json;charset=UTF-8",
+    "virtual": "true",
+    "thread": "tomcat-handler-5",
+    "challenge": "Bearer",
+    "body": {
+      "success": false,
+      "message": "请携带 Authorization: Bearer <token>",
+      "data": null
+    }
+  },
+  "valid": {
+    "status": 200,
+    "contentType": "application/json",
+    "virtual": "true",
+    "thread": "tomcat-handler-9",
+    "challenge": null,
+    "body": {
+      "id": 1,
+      "title": "深入理解计算机系统",
+      "author": "Randal E. Bryant / David R. O'Hallaron",
+      "isbn": "9787111544937",
+      "price": 138.9,
+      "cover": "/images/深入理解计算机系统.jpg",
+      "category": "计算机科学",
+      "publisher": "机械工业出版社",
+      "stock": 1000,
+      "description": "系统介绍计算机系统的整体运作机制，从信息表示、程序执行到处理器体系结构与存储层次，帮助读者从程序员视角理解软硬件如何协同工作。"
+    }
+  },
+  "runtime": {
+    "status": 200,
+    "contentType": "application/json",
+    "virtual": "true",
+    "thread": "tomcat-handler-11",
+    "challenge": null,
+    "body": {
+      "threadName": "tomcat-handler-11",
+      "virtual": true,
+      "authenticatedUser": "demo",
+      "javaVersion": "21.0.12.1+1-LTS",
+      "sessionCreated": false
+    }
+  },
+  "concurrency": {
+    "requests": 40,
+    "success200": 40,
+    "virtualThreadResponses": 40,
+    "elapsedMs": 8467
+  }
+}

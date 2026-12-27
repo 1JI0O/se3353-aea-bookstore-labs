@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>作业5 · 订单排队 HTTP / SSE 原始报文观察</title>
+  <style>
+    body { margin: 0; padding: 24px 32px; font: 14px/1.6 "Microsoft YaHei", system-ui, sans-serif; background: #f5f7fb; color: #1f2329; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .hint { color: #646a73; margin: 0 0 16px; }
+    form { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin-bottom: 16px; }
+    label { display: flex; flex-direction: column; font-size: 12px; color: #646a73; }
+    input { padding: 6px 8px; border: 1px solid #d0d3d6; border-radius: 6px; font-size: 14px; width: 170px; }
+    button { padding: 7px 18px; border: 0; border-radius: 6px; background: #2f6fed; color: #fff; font-size: 14px; cursor: pointer; }
+    button:disabled { background: #9db8f5; }
+    section { background: #fff; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    h2 { font-size: 15px; margin: 0 0 8px; display: flex; gap: 10px; align-items: center; }
+    .badge { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: #e8f0fe; color: #2f6fed; }
+    .badge.ok { background: #e8f7ee; color: #1a7f45; }
+    .badge.fail { background: #fdecea; color: #c4302b; }
+    pre { margin: 0; padding: 10px 12px; background: #1e1f24; color: #e6e6e6; border-radius: 8px; overflow-x: auto;
+          font: 12.5px/1.55 Consolas, "Courier New", monospace; white-space: pre-wrap; word-break: break-all; }
+    .t { color: #6cb6ff; }
+    .req { color: #f2cc60; }
+    .ev { color: #7ee787; }
+    .muted { color: #8b949e; }
+  </style>
+</head>
+<body>
+  <h1>订单排队：HTTP 202 与 SSE 推送原始报文</h1>
+  <p class="hint">本页从浏览器直接请求真实后端，下方逐行显示收到的报文；左侧时间为相对“点击运行”的毫秒数。</p>
+  <form id="form">
+    <label>后端地址<input id="api" value="http://localhost:8085"></label>
+    <label>用户名<input id="username" value="demo"></label>
+    <label>密码<input id="password" type="password" value="123456"></label>
+    <label>书籍 ID<input id="bookId" value="2"></label>
+    <button id="run" type="submit">运行</button>
+  </form>
+
+  <section>
+    <h2>① POST /api/orders <span id="postBadge" class="badge">等待</span></h2>
+    <pre id="post"><span class="muted">尚未运行</span></pre>
+  </section>
+  <section>
+    <h2>② 处理期间的其他请求 <span id="otherBadge" class="badge">等待</span></h2>
+    <pre id="other"><span class="muted">尚未运行</span></pre>
+  </section>
+  <section>
+    <h2>③ GET /api/orders/{id}/stream（text/event-stream 原始内容）<span id="sseBadge" class="badge">等待</span></h2>
+    <pre id="sse"><span class="muted">尚未运行</span></pre>
+  </section>
+
+  <script>
+    const $ = (id) => document.getElementById(id)
+    const escapeHtml = (text) => text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))
+    let t0 = 0
+    const stamp = () => `<span class="t">[+${String(Math.round(performance.now() - t0)).padStart(5)} ms]</span> `
+    const write = (id, html) => { $(id).innerHTML += html + '\n' }
+    const badge = (id, text, kind = '') => { $(id).textContent = text; $(id).className = `badge ${kind}` }
+
+    $('form').addEventListener('submit', async (event) => {
+      event.preventDefault()
+      $('run').disabled = true
+      for (const id of ['post', 'other', 'sse']) $(id).innerHTML = ''
+      document.body.removeAttribute('data-done')
+      try {
+        await run()
+      } catch (err) {
+        write('sse', `<span class="req">错误：${escapeHtml(err.message)}</span>`)
+        badge('sseBadge', '出错', 'fail')
+      } finally {
+        $('run').disabled = false
+        document.body.setAttribute('data-done', 'true')
+      }
+    })
+
+    async function run() {
+      const api = $('api').value.replace(/\/$/, '')
+      t0 = performance.now()
+      const login = await fetch(`${api}/api/v1/users/login`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: $('username').value, password: $('password').value }),
+      }).then((r) => r.json())
+      if (!login.success) throw new Error(login.message)
+      const auth = { Authorization: `Bearer ${login.data.accessToken}` }
+
+      const body = JSON.stringify({ bookId: Number($('bookId').value), quantity: 1 })
+      write('post', `${stamp()}<span class="req">POST ${api}/api/orders</span>`)
+      write('post', `${stamp()}<span class="req">Authorization: Bearer ${login.data.accessToken.slice(0, 16)}…</span>`)
+      write('post', `${stamp()}<span class="req">${escapeHtml(body)}</span>`)
+      const sentAt = performance.now()
+      const response = await fetch(`${api}/api/orders`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', ...auth }, body,
+      })
+      const text = await response.text()
+      const elapsed = Math.round(performance.now() - sentAt)
+      write('post', `${stamp()}HTTP ${response.status} ${response.status === 202 ? 'Accepted' : response.statusText}   <span class="muted">（请求耗时 ${elapsed} ms）</span>`)
+      for (const name of ['Location', 'Content-Type', 'X-Thread-Virtual']) {
+        write('post', `${stamp()}${name}: ${escapeHtml(response.headers.get(name) ?? '')}`)
+      }
+      write('post', `${stamp()}${escapeHtml(JSON.stringify(JSON.parse(text), null, 2))}`)
+      badge('postBadge', `${response.status} · ${elapsed} ms`, response.status === 202 ? 'ok' : 'fail')
+      if (response.status !== 202) throw new Error('下单请求未被接受')
+      const ticket = JSON.parse(text).data
+
+      const status = await fetch(`${api}/api/orders/${ticket.queueId}`, { headers: auth }).then((r) => r.json())
+      write('other', `${stamp()}GET /api/orders/${ticket.queueId} → 200，当前状态 ${status.data.status}`)
+      const books = await fetch(`${api}/api/v1/books`, { headers: auth }).then((r) => r.json())
+      write('other', `${stamp()}GET /api/v1/books → 200，共 ${books.length} 本书（订单仍在后台排队/处理）`)
+      badge('otherBadge', '正常响应', 'ok')
+
+      write('sse', `${stamp()}<span class="req">GET ${api}${ticket.streamUrl}</span>`)
+      badge('sseBadge', '连接中…')
+      const stream = await fetch(`${api}${ticket.streamUrl}`, { headers: { Accept: 'text/event-stream', ...auth } })
+      write('sse', `${stamp()}HTTP ${stream.status}  Content-Type: ${escapeHtml(stream.headers.get('Content-Type'))}`)
+      const reader = stream.body.pipeThrough(new TextDecoderStream()).getReader()
+      let buffer = ''
+      let last = ''
+      for (;;) {
+        const { value, done } = await reader.read()
+        if (done) break
+        buffer += value
+        const lines = buffer.split('\n')
+        buffer = lines.pop()
+        for (const line of lines) {
+          if (line.startsWith('event:')) last = line.slice(6)
+          write('sse', stamp() + (line.startsWith('event:') ? `<span class="ev">${escapeHtml(line)}</span>` : escapeHtml(line)))
+        }
+        badge('sseBadge', `已收到 ${last}`)
+      }
+      write('sse', `${stamp()}<span class="muted">（服务端在推送最终结果后关闭了连接）</span>`)
+      badge('sseBadge', `最终结果：${last}`, last === 'succeeded' ? 'ok' : 'fail')
+    }
+  </script>
+</body>
+</html>

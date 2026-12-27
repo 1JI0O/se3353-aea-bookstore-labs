@@ -1,0 +1,9 @@
+# Exclude build artifacts, IDE metadata, and local files from Docker build context
+target/
+.git/
+.gitignore
+.idea/
+*.iml
+*.log
+.DS_Store
+Thumbs.db

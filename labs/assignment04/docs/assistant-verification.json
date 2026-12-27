@@ -1,0 +1,41 @@
+{
+  "status": 200,
+  "elapsedSeconds": 2.39,
+  "response": {
+    "success": true,
+    "message": "AI 助手回答成功",
+    "data": {
+      "reply": "查到了《小王子》的信息：\n\n书名：小王子\n作者：Antoine de Saint-Exupery\nISBN：9787020042494\n分类：文学小说\n价格：8.89 元\n库存：120 本（有货）\n\n简介：以童话形式讲述成长、爱与责任，文字简洁却充满哲思，适合各年龄段读者反复阅读。\n\n需要我帮你确认其他版本或同类书吗？",
+      "model": "deepseek-v4-flash",
+      "toolCalls": [
+        {
+          "round": 1,
+          "thought": "先核实在售书目，再决定推荐哪些图书",
+          "callId": "call_00_TxyBMfMcdyF11cJsUOEB3964",
+          "functionName": "search_book_catalog",
+          "arguments": {
+            "query": "小王子"
+          },
+          "result": {
+            "success": true,
+            "query": "小王子",
+            "source": "bookstore_mysql",
+            "books": [
+              {
+                "id": 2,
+                "title": "小王子",
+                "author": "Antoine de Saint-Exupery",
+                "isbn": "9787020042494",
+                "category": "文学小说",
+                "description": "以童话形式讲述成长、爱与责任，文字简洁却充满哲思，适合各年龄段读者反复阅读。",
+                "price": 8.89,
+                "stock": 120
+              }
+            ]
+          },
+          "status": "success"
+        }
+      ]
+    }
+  }
+}

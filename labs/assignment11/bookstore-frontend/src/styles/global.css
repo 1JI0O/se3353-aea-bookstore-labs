@@ -1,0 +1,29 @@
+/* ===== Global Base Styles ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  background-color: #f5f6fa;
+}
+
+/* Aggregation pipeline / JSON blocks on the admin review page */
+.pipeline-code {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  white-space: pre;
+  color: #1f2933;
+  background: #f6f8fa;
+  border-radius: 6px;
+}

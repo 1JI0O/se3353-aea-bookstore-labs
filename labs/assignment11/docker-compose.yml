@@ -1,0 +1,60 @@
+# 作业11向量检索基础设施：
+# 1) Milvus Standalone 单机版 (milvusdb/milvus:v2.4.15，官方嵌入式 etcd + 本地存储模式)，端口 19530 / 9091
+# 2) Attu 可视化管理界面 (zilliz/attu:v2.4.12)，Web UI 端口 8000，默认连接 milvus:19530
+# 3) Ollama 本地 Embedding 模型服务 (ollama/ollama)，API 端口 11434，默认拉取 bge-m3 (1024 维中英双语语义向量)
+services:
+  milvus:
+    image: milvusdb/milvus:v2.4.15
+    container_name: bookstore-assignment11-milvus
+    command: ["milvus", "run", "standalone"]
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /milvus/configs/embedEtcd.yaml
+      COMMON_STORAGETYPE: local
+    volumes:
+      - milvus-data:/var/lib/milvus
+      - ./database/milvus/embedEtcd.yaml:/milvus/configs/embedEtcd.yaml:ro
+    ports:
+      - "127.0.0.1:19530:19530"
+      - "127.0.0.1:9091:9091"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      start_period: 20s
+      timeout: 5s
+      retries: 15
+
+  attu:
+    image: zilliz/attu:v2.4.12
+    container_name: bookstore-assignment11-attu
+    environment:
+      MILVUS_URL: milvus:19530
+    ports:
+      - "127.0.0.1:8000:3000"
+    depends_on:
+      milvus:
+        condition: service_healthy
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: bookstore-assignment11-ollama
+    environment:
+      HTTP_PROXY: ${OLLAMA_HTTP_PROXY:-}
+      HTTPS_PROXY: ${OLLAMA_HTTPS_PROXY:-}
+      NO_PROXY: localhost,127.0.0.1,milvus,attu
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  milvus-data:
+  ollama-models:

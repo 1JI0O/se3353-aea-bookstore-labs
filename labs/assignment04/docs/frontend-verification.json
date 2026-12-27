@@ -1,0 +1,13 @@
+{
+  "testedAt": "2026-10-09T08:22:12.414616+08:00",
+  "url": "http://127.0.0.1:5173",
+  "allPassed": true,
+  "checks": [
+    "Unauthenticated book route redirects to login",
+    "Login stores JWT and book listing sends Authorization; no cookies",
+    "Book detail renders authenticated backend data",
+    "Local profile update preserves the JWT",
+    "Server 401 clears local credentials and redirects to login",
+    "Administrator login opens protected admin UI"
+  ]
+}

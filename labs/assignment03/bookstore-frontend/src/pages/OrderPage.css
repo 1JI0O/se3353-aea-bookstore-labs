@@ -1,0 +1,53 @@
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-id {
+  font-size: 0.88rem;
+}
+
+.order-time {
+  font-size: 0.82rem;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.order-cover-wrap {
+  width: 60px;
+  height: 78px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #e8eaf6;
+}
+
+.order-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.order-item-qty {
+  font-size: 0.85rem;
+}
+
+.order-item-price {
+  color: #e53935;
+  font-weight: 700;
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-total-amount {
+  color: #e53935;
+}

@@ -1,0 +1,141 @@
+.rec-page-header {
+  background: linear-gradient(135deg, #1a237e 0%, #3b5bdb 60%, #5c7cfa 100%);
+  border-radius: 14px;
+  padding: 28px 32px;
+  color: #fff;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rec-page-title {
+  color: #fff !important;
+  margin: 0 0 6px !important;
+}
+
+.rec-page-subtitle {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+}
+
+.rec-stat-card {
+  height: 100%;
+  border-radius: 12px;
+}
+
+.rec-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.rec-list-card {
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.rec-item-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 16px;
+  border: 1px solid #eef1f8;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rec-item-row:hover {
+  border-color: #bac8ff;
+  box-shadow: 0 6px 16px rgba(66, 99, 235, 0.08);
+}
+
+.rec-rank-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #edf2ff;
+  color: #364fc7;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rec-rank-circle.top1 {
+  background: #fff4e6;
+  color: #d9480f;
+}
+
+.rec-rank-circle.top2 {
+  background: #e7f5ff;
+  color: #1971c2;
+}
+
+.rec-rank-circle.top3 {
+  background: #f3f0ff;
+  color: #6741d9;
+}
+
+.rec-item-cover {
+  width: 64px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #f5f7fb;
+  flex-shrink: 0;
+}
+
+.rec-item-cover-placeholder {
+  width: 64px;
+  height: 88px;
+  border-radius: 6px;
+  background: #f1f3f5;
+  color: #868e96;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rec-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.rec-item-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rec-item-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2430;
+}
+
+.rec-item-heat {
+  width: 210px;
+  flex-shrink: 0;
+}
+
+.rec-cypher-box {
+  background: #141923;
+  color: #dbe4ff;
+  padding: 16px 18px;
+  border-radius: 10px;
+  font-family: Consolas, 'Cascadia Code', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  margin: 0;
+}

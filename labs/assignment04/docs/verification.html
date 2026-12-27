@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>HTTP test</title>
+<style>
+  body { margin: 0; background: #fff; color: #111; }
+  main { width: 1000px; margin: 0; }
+  section { padding: 20px 24px; }
+  pre { margin: 0; font: 16px/1.45 Consolas, 'Microsoft YaHei', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #error { padding: 20px; }
+</style>
+<main>
+  <section id="authentication"><pre id="auth-output">Running...</pre></section>
+  <section id="runtime"><pre id="runtime-output">Running...</pre></section>
+  <pre id="error"></pre>
+</main>
+<script type="module">
+const base = new URLSearchParams(location.search).get('base') || 'http://127.0.0.1:8084';
+const timestamp = () => new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
+const check = (condition, message) => { if (!condition) throw new Error(message); };
+async function call(path, token, options={}) {
+  const response = await fetch(base + path, { ...options, credentials:'omit', headers: {
+    'Content-Type':'application/json', ...(token ? {Authorization:'Bearer '+token} : {}) } });
+  const raw = await response.text();
+  return { status:response.status, contentType:response.headers.get('Content-Type'),
+    virtual:response.headers.get('X-Thread-Virtual'), thread:response.headers.get('X-Thread-Name'),
+    challenge:response.headers.get('WWW-Authenticate'), body:raw ? JSON.parse(raw) : null };
+}
+const format = (response) => [
+  'HTTP ' + response.status,
+  'Content-Type: ' + response.contentType,
+  ...(response.challenge ? ['WWW-Authenticate: ' + response.challenge] : []),
+  'X-Thread-Virtual: ' + response.virtual,
+  '', JSON.stringify(response.body, null, 2)
+].join('\n');
+try {
+  const testedAt = timestamp() + ' (Asia/Shanghai)';
+  const missing = await call('/api/books/1');
+  check(missing.status === 401, 'Expected HTTP 401 without token');
+  const login = await call('/api/v1/users/login', null, {method:'POST', body:JSON.stringify({username:'demo',password:'123456'})});
+  check(login.status === 200, 'Login failed');
+  const token = login.body.data.accessToken;
+  const valid = await call('/api/books/1', token);
+  check(valid.status === 200 && valid.body.id === 1, 'Expected HTTP 200 with valid token');
+  document.getElementById('auth-output').textContent = [
+    testedAt, '',
+    'GET ' + base + '/api/books/1', 'Authorization: (none)', '', format(missing),
+    '', '------------------------------------------------------------', '',
+    'GET ' + base + '/api/books/1', 'Authorization: Bearer <JWT from login; value hidden>', '', format(valid)
+  ].join('\n');
+  const runtime = await call('/api/v1/runtime', token);
+  check(runtime.status === 200 && runtime.body.virtual && !runtime.body.sessionCreated, 'Runtime check failed');
+  const started = performance.now();
+  const concurrent = await Promise.all(Array.from({length:40}, () => call('/api/books/1', token)));
+  const summary = {requests:40, success200:concurrent.filter(r=>r.status===200).length,
+    virtualThreadResponses:concurrent.filter(r=>r.virtual==='true').length,
+    elapsedMs:Math.round(performance.now()-started)};
+  check(summary.success200===40 && summary.virtualThreadResponses===40, 'Concurrent requests failed');
+  document.getElementById('runtime-output').textContent = [
+    testedAt, '', 'GET ' + base + '/api/v1/runtime',
+    'Authorization: Bearer <JWT from login; value hidden>', '', format(runtime), '',
+    '40 concurrent GET /api/books/1:', JSON.stringify(summary, null, 2)
+  ].join('\n');
+  window.verificationResult = {testedAt, missing, valid, runtime, concurrency:summary};
+  window.verificationPassed = true;
+} catch (error) {
+  document.getElementById('error').textContent = error.message;
+  window.verificationPassed = false;
+}
+window.verificationDone = true;
+</script>
+</html>

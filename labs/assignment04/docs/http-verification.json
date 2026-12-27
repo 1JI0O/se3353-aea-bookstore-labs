@@ -1,0 +1,425 @@
+{
+  "testedAt": "2026-10-09T08:20:30.876612+08:00",
+  "baseUrl": "http://127.0.0.1:8080",
+  "cases": [
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-52",
+        "WWW-Authenticate": "Bearer",
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "success": false,
+        "message": "请携带 Authorization: Bearer <token>",
+        "data": null
+      },
+      "elapsedMs": 35.31,
+      "name": "missing-token",
+      "path": "/api/books/1",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-53",
+        "WWW-Authenticate": "Bearer",
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "success": false,
+        "message": "Token 无效或已过期，请重新登录",
+        "data": null
+      },
+      "elapsedMs": 7.64,
+      "name": "malformed-token",
+      "path": "/api/books/1",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-54",
+        "WWW-Authenticate": "Bearer",
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "success": false,
+        "message": "请携带 Authorization: Bearer <token>",
+        "data": null
+      },
+      "elapsedMs": 6.09,
+      "name": "wrong-auth-scheme",
+      "path": "/api/books/1",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-55",
+        "WWW-Authenticate": "Bearer",
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "success": false,
+        "message": "Token 无效或已过期，请重新登录",
+        "data": null
+      },
+      "elapsedMs": 5.73,
+      "name": "tampered-signature",
+      "path": "/api/books/1",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-56",
+        "WWW-Authenticate": "Bearer",
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "success": false,
+        "message": "请携带 Authorization: Bearer <token>",
+        "data": null
+      },
+      "elapsedMs": 8.02,
+      "name": "cookie-only",
+      "path": "/api/books/1",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-57",
+        "WWW-Authenticate": "Bearer",
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "success": false,
+        "message": "用户名或密码错误",
+        "data": null
+      },
+      "elapsedMs": 42.27,
+      "name": "wrong-login-password",
+      "path": "/api/v1/users/login",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-58",
+        "WWW-Authenticate": "Bearer",
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "success": false,
+        "message": "Token 无效或已过期，请重新登录",
+        "data": null
+      },
+      "elapsedMs": 9.7,
+      "name": "expired-token",
+      "path": "/api/books/1",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-59",
+        "WWW-Authenticate": "Bearer",
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "success": false,
+        "message": "Token 无效或已过期，请重新登录",
+        "data": null
+      },
+      "elapsedMs": 24.08,
+      "name": "wrong-issuer",
+      "path": "/api/books/1",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-60",
+        "WWW-Authenticate": "Bearer",
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "success": false,
+        "message": "Token 无效或已过期，请重新登录",
+        "data": null
+      },
+      "elapsedMs": 11.59,
+      "name": "missing-expiry",
+      "path": "/api/books/1",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-61",
+        "WWW-Authenticate": null,
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "id": 1,
+        "title": "深入理解计算机系统",
+        "author": "Randal E. Bryant / David R. O'Hallaron",
+        "isbn": "9787111544937",
+        "price": 138.9,
+        "cover": "/images/深入理解计算机系统.jpg",
+        "category": "计算机科学",
+        "publisher": "机械工业出版社",
+        "stock": 1000,
+        "description": "系统介绍计算机系统的整体运作机制，从信息表示、程序执行到处理器体系结构与存储层次，帮助读者从程序员视角理解软硬件如何协同工作。"
+      },
+      "elapsedMs": 223.75,
+      "name": "valid-token-book",
+      "path": "/api/books/1",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-62",
+        "WWW-Authenticate": null,
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "id": 1,
+        "title": "深入理解计算机系统",
+        "author": "Randal E. Bryant / David R. O'Hallaron",
+        "isbn": "9787111544937",
+        "price": 138.9,
+        "cover": "/images/深入理解计算机系统.jpg",
+        "category": "计算机科学",
+        "publisher": "机械工业出版社",
+        "stock": 1000,
+        "description": "系统介绍计算机系统的整体运作机制，从信息表示、程序执行到处理器体系结构与存储层次，帮助读者从程序员视角理解软硬件如何协同工作。"
+      },
+      "elapsedMs": 218.07,
+      "name": "versioned-rest-route",
+      "path": "/api/v1/books/1",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-63",
+        "WWW-Authenticate": null,
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "id": 1,
+        "title": "深入理解计算机系统",
+        "author": "Randal E. Bryant / David R. O'Hallaron",
+        "isbn": "9787111544937",
+        "price": 138.9,
+        "cover": "/images/深入理解计算机系统.jpg",
+        "category": "计算机科学",
+        "publisher": "机械工业出版社",
+        "stock": 1000,
+        "description": "系统介绍计算机系统的整体运作机制，从信息表示、程序执行到处理器体系结构与存储层次，帮助读者从程序员视角理解软硬件如何协同工作。"
+      },
+      "elapsedMs": 239.48,
+      "name": "legacy-route",
+      "path": "/api/v1/book/1",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Content-Type": null,
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-64",
+        "WWW-Authenticate": null,
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": null,
+      "elapsedMs": 229.46,
+      "name": "book-not-found",
+      "path": "/api/books/999999",
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-65",
+        "WWW-Authenticate": null,
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "authenticatedUser": "demo",
+        "javaVersion": "21.0.12.1+1-LTS",
+        "sessionCreated": false,
+        "threadName": "tomcat-handler-65",
+        "virtual": true
+      },
+      "elapsedMs": 10.92,
+      "name": "stateless-runtime",
+      "path": "/api/v1/runtime",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-66",
+        "WWW-Authenticate": null,
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "success": false,
+        "message": "此接口仅允许管理员访问",
+        "data": null
+      },
+      "elapsedMs": 31.57,
+      "name": "customer-admin-access",
+      "path": "/api/v1/admin/orders",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-67",
+        "WWW-Authenticate": null,
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": {
+        "success": false,
+        "message": "不能访问其他用户的资源",
+        "data": null
+      },
+      "elapsedMs": 10.24,
+      "name": "customer-other-user",
+      "path": "/api/v1/users/2/orders",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-68",
+        "WWW-Authenticate": null,
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": [],
+      "elapsedMs": 18.93,
+      "name": "customer-own-orders",
+      "path": "/api/v1/users/1/orders",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Thread-Virtual": "true",
+        "X-Thread-Name": "tomcat-handler-70",
+        "WWW-Authenticate": null,
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": null
+      },
+      "body": [],
+      "elapsedMs": 33.07,
+      "name": "admin-authorized",
+      "path": "/api/v1/admin/orders",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": null,
+        "X-Thread-Virtual": null,
+        "X-Thread-Name": null,
+        "WWW-Authenticate": null,
+        "Set-Cookie": null,
+        "Access-Control-Allow-Origin": "http://localhost:5173"
+      },
+      "body": null,
+      "elapsedMs": 8.34,
+      "name": "cors-preflight",
+      "path": "/api/books/1",
+      "expected": 200,
+      "passed": true
+    }
+  ],
+  "concurrency": {
+    "requests": 100,
+    "clientConcurrency": 100,
+    "success200": 100,
+    "virtualThreadResponses": 100,
+    "sessionCookies": 0,
+    "distinctThreadNames": 100,
+    "elapsedSeconds": 0.264,
+    "requestsPerSecond": 378.19,
+    "p50Ms": 229.43,
+    "p95Ms": 244.68
+  },
+  "allPassed": true
+}

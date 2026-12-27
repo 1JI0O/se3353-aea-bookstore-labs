@@ -1,0 +1,4 @@
+PASS: source, scripts, documents and required screenshots present.
+PASS: no target, node_modules, dist, jars, classes, zip archives or secret files.
+PASS: all document links and Python script syntax checked.
+PASS: actual DeepSeek API key and actual JWT signing key absent from delivery files.

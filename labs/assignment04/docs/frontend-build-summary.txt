@@ -1,0 +1,13 @@
+Command: npm run build
+Result: PASS / vite build succeeded
+Node.js: v22.16.0
+Vite: 5.4.21
+Modules transformed: 3072
+
+dist\assets\index-BIl8V4cY.css 6261 bytes
+dist\assets\index-BNkqaSHQ.js 1293121 bytes
+dist\images\book-placeholder.svg 534 bytes
+dist\index.html 400 bytes
+
+Vite emitted a large JavaScript chunk advisory; the build completed successfully.
+dist/ and node_modules/ are local validation outputs and are excluded from the submission.

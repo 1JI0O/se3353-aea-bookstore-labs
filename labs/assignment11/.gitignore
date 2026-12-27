@@ -1,0 +1,7 @@
+bookstore-backend/target/
+bookstore-frontend/node_modules/
+bookstore-frontend/dist/
+.local/
+passwd
+*.jar
+__pycache__/

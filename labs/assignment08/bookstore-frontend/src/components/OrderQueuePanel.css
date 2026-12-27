@@ -1,0 +1,80 @@
+.order-queue-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 460px;
+  z-index: 100;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+}
+
+.order-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+}
+
+.order-queue-item {
+  padding: 10px 12px;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  background: #fafbff;
+}
+
+.order-queue-item[data-status='SUCCEEDED'] {
+  border-color: #b7eb8f;
+  background: #f6ffed;
+}
+
+.order-queue-item[data-status='FAILED'],
+.order-queue-item[data-status='LOST'] {
+  border-color: #ffccc7;
+  background: #fff2f0;
+}
+
+.order-queue-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.order-queue-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-queue-id {
+  display: block;
+  font-size: 12px;
+  font-family: Consolas, 'Courier New', monospace;
+}
+
+.order-queue-log {
+  margin: 6px 0 4px;
+  padding-left: 0;
+  list-style: none;
+  font-size: 12px;
+  font-family: Consolas, 'Courier New', monospace;
+}
+
+.order-queue-log li {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 8px;
+  line-height: 1.7;
+}
+
+.order-queue-time {
+  color: #2f6fed;
+  text-align: right;
+}
+
+.order-queue-detail {
+  color: #8c8c8c;
+}
+
+.order-queue-result {
+  display: block;
+  font-size: 13px;
+}

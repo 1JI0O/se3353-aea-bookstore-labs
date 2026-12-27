@@ -1,0 +1,39 @@
+.app-sider {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-right: 1px solid #f0f0f0;
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 20px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.app-logo-icon {
+  font-size: 1.4rem;
+}
+
+.app-header {
+  background: #fff;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f0f0f0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 56px;
+}
+
+.app-username {
+  color: #636e72;
+  font-size: 0.9rem;
+}

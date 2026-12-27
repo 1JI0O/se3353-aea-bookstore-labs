@@ -1,0 +1,20 @@
+Command: mvn test (scripts/test-backend.ps1)
+Java compilation release: 21
+Java runtime: Temurin 21.0.12.1+1-LTS
+Spring Boot: 3.2.4
+Integration environment: real embedded Tomcat, random HTTP port, isolated H2 test DB
+
+org.sjtu.se.bookstore.assistant.AssistantServiceTest: tests=2, failures=0, errors=0, skipped=0
+org.sjtu.se.bookstore.assistant.BookstoreToolServiceTest: tests=4, failures=0, errors=0, skipped=0
+org.sjtu.se.bookstore.assistant.DeepSeekClientTest: tests=2, failures=0, errors=0, skipped=0
+org.sjtu.se.bookstore.assistant.GuideToolServiceTest: tests=2, failures=0, errors=0, skipped=0
+org.sjtu.se.bookstore.assistant.PolicyIndexTest: tests=2, failures=0, errors=0, skipped=0
+org.sjtu.se.bookstore.assistant.ToolSchemasTest: tests=1, failures=0, errors=0, skipped=0
+org.sjtu.se.bookstore.security.JwtServiceTest: tests=4, failures=0, errors=0, skipped=0
+org.sjtu.se.bookstore.security.StatelessHttpIntegrationTest: tests=6, failures=0, errors=0, skipped=0
+org.sjtu.se.bookstore.service.impl.UserServiceImplTest: tests=3, failures=0, errors=0, skipped=0
+
+Total: tests=26, failures=0, errors=0, skipped=0
+Compiled class major version: 65 (Java 21)
+BUILD SUCCESS
+Full logs omitted to keep machine configuration and credentials out of the submission.

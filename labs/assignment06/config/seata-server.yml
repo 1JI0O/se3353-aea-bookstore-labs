@@ -1,0 +1,29 @@
+# Native Seata TC, local development. Clients use 127.0.0.1:8091.
+server:
+  address: 127.0.0.1
+  port: 7091
+spring:
+  application:
+    name: seata-server
+logging:
+  file:
+    path: ./logs
+console:
+  user:
+    username: seata
+    password: seata
+seata:
+  config:
+    type: file
+  registry:
+    type: file
+  server:
+    service-port: 8091
+  store:
+    mode: file
+  security:
+    secretKey: assignment6LocalSeataConsoleSecretKeyForDemonstration
+    tokenValidityInMilliseconds: 1800000
+    csrf-ignore-urls: /metadata/v1/**
+    ignore:
+      urls: /,/**/*.css,/**/*.js,/**/*.html,/**/*.map,/**/*.svg,/**/*.png,/**/*.ico,/api/v1/auth/login,/version.json,/health,/error,/vgroup/v1/**

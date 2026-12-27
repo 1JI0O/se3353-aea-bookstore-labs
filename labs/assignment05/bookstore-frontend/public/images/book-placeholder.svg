@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="270" viewBox="0 0 200 270">
+  <rect width="200" height="270" rx="8" fill="#eef2ff"/>
+  <path d="M54 69h73a17 17 0 0 1 17 17v106H65a11 11 0 0 1-11-11V69Z" fill="#6366f1"/>
+  <path d="M65 69v112M67 181h77" stroke="#c7d2fe" stroke-width="4"/>
+  <path d="M82 98h42M82 114h32" stroke="#eef2ff" stroke-width="4" stroke-linecap="round"/>
+  <text x="100" y="227" text-anchor="middle" font-size="15" font-family="Microsoft YaHei,sans-serif" fill="#64748b">暂无封面</text>
+</svg>

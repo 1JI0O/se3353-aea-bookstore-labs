@@ -1,0 +1,25 @@
+# 作业10单节点 Neo4j 图数据库，供 Spring Data Neo4j (Bolt) 与 Neo4j Browser (HTTP) 使用。
+# 端口绑定到 127.0.0.1，数据保存在命名卷 neo4j-data 中，docker compose down 不会清除数据。
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: bookstore-assignment10-neo4j
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-bookstore123456}
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 128m
+    volumes:
+      - neo4j-data:/data
+      - ./database/neo4j:/scripts:ro
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p ${NEO4J_PASSWORD:-bookstore123456} 'RETURN 1' > /dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  neo4j-data:

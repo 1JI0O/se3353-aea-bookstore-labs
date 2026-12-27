@@ -1,0 +1,18 @@
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a237e 0%, #4263eb 60%, #74b9ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+}
+
+.login-footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #636e72;
+}

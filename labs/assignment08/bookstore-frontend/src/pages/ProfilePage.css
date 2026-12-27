@@ -1,0 +1,25 @@
+.profile-hero {
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #ffffff, #eef2ff);
+}
+
+.profile-avatar {
+  background-color: #4263eb;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.profile-bio {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+.profile-stats-row {
+  margin-bottom: 24px;
+}
+
+.profile-edit-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
